@@ -8,18 +8,21 @@ import { Play } from "lucide-react";
 import { bootcampBenefits } from "@/data/timelineBootcamp";
 
 function HeroActions() {
+  const buttonClass =
+    "font-avenir-heavy w-fit rounded-[24.23px] text-xl lg:text-[clamp(16px,1.5vw,24.23px)]";
+
   return (
-    <div className="flex w-full flex-col gap-3">
+    <div className="flex flex-col items-center gap-3 lg:items-start">
       <Button180
         color="green"
-        className="font-avenir-heavy h-[59px] w-full rounded-[24.23px] text-xl lg:text-[clamp(16px,1.5vw,24.23px)]"
+        className={`${buttonClass} h-[59px]`}
         text="Enroll Now"
         icon={<Play />}
         href="/events/bootcamp/registration"
       />
       <Button180
         color="white"
-        className="font-avenir-heavy h-12 w-full rounded-[24.23px] text-lg lg:text-[clamp(16px,1.35vw,22px)]"
+        className={`${buttonClass} h-12`}
         text="Guidebook"
         href="#bootcamp-guidebook"
       />
