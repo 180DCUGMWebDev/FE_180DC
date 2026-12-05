@@ -7,6 +7,26 @@ import { useTablet } from "@/hooks/TabletProvider";
 import { Play } from "lucide-react";
 import { bootcampBenefits } from "@/data/timelineBootcamp";
 
+function HeroActions() {
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <Button180
+        color="green"
+        className="font-avenir-heavy h-[59px] w-full rounded-[24.23px] text-xl lg:text-[clamp(16px,1.5vw,24.23px)]"
+        text="Enroll Now"
+        icon={<Play />}
+        href="/events/bootcamp/registration"
+      />
+      <Button180
+        color="white"
+        className="font-avenir-heavy h-12 w-full rounded-[24.23px] text-lg lg:text-[clamp(16px,1.35vw,22px)]"
+        text="Guidebook"
+        href="#bootcamp-guidebook"
+      />
+    </div>
+  );
+}
+
 export function Hero() {
   const isMobile = useMobile();
   const isTablet = useTablet();
@@ -92,20 +112,8 @@ export function Hero() {
                     Every great consultant starts with one bold move, are you ready to make your own
                     WINNING MOVES?
                   </p>
-                  <div className="relative mt-[4.5%] hidden flex-row gap-x-2 lg:flex">
-                    <Button180
-                      color="green"
-                      className="font-avenir-heavy w-[30%] rounded-[24.23px] py-[17px] md:text-[14px] lg:text-[clamp(16px,1.5vw,24.23px)]"
-                      text="Enroll Me"
-                      icon={<Play />}
-                      href="/events/bootcamp/registration"
-                    />
-                    <Button180
-                      color="white"
-                      className="font-avenir-heavy w-[30%] rounded-[24.23px] py-[17px] md:text-[14px] lg:text-[clamp(16px,1.5vw,24.23px)]"
-                      text="Guidebook"
-                      href="#bootcamp-guidebook"
-                    />
+                  <div className="relative mt-[4.5%] w-full max-w-[22rem]">
+                    <HeroActions />
                   </div>
                 </div>
               </div>
@@ -220,20 +228,10 @@ export function Hero() {
                   </div>
                 </div>
               </div>
-              {/* Mobile Button 180 */}
+              {/* Mobile actions */}
               <div data-aos="fade-up" className="w-full lg:hidden">
-                <div className="relative mx-[6.7%] mt-[8%] flex flex-col gap-4 items-center justify-center md:mt-[5%]">
-                  <Button180
-                    color="green"
-                    className="font-avenir-heavy h-[59px] w-full text-[24.23px]"
-                    icon={<Play />}
-                    text={
-                      <>
-                        <span>Enroll Me</span>
-                      </>
-                    }
-                    href="/events/bootcamp/registration"
-                  />
+                <div className="relative mx-[6.7%] mt-[8%] md:mt-[5%]">
+                  <HeroActions />
                 </div>
               </div>
             </div>
