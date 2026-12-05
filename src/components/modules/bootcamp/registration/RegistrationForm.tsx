@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 import { Button } from "@/components/elements/Form/button";
 import {
@@ -23,9 +23,10 @@ export default function RegistrationForm({
   posterUrl,
 }: {
   fees: Record<RegistrationType, number | null>;
-  instagramUrl: string | null;
-  posterUrl: string | null;
+  instagramUrl: string;
+  posterUrl: string;
 }) {
+  const router = useRouter();
   const [step, setStep] = useState(1);
   const [regType, setRegType] = useState<RegistrationType>("individual");
   const [submitError, setSubmitError] = useState("");
@@ -50,7 +51,7 @@ export default function RegistrationForm({
       ...details,
       regType,
       participants: participants.slice(0, participantCounts[regType]),
-      socialProof: instagramUrl && posterUrl ? socialProof : undefined,
+      socialProof,
     }));
     body.set("paymentProof", paymentProof[0]);
 
@@ -70,24 +71,24 @@ export default function RegistrationForm({
 
   return (
     <div ref={stepAnchor} tabIndex={-1} className="scroll-mt-28 focus:outline-none">
-      <Stepper activeStep={step} steps={steps} />
+      {step < 4 && <Stepper activeStep={step} steps={steps} />}
       <FormProvider {...form}>
         <form noValidate onSubmit={(event) => {
           if (step === 3) void form.handleSubmit(submit)(event);
           else event.preventDefault();
         }}>
           {step === 1 && (
-            <div className="mx-auto max-w-lg text-center">
-              <h1 className="font-avenir-black mb-4 text-3xl text-green-700">
+            <div className="mx-auto max-w-lg">
+              <h1 className="font-avenir-black mb-4 bg-gradient-to-r from-green-200 to-green-500 bg-clip-text text-center text-3xl text-transparent">
                 Start Your Consulting Bootcamp Journey!
               </h1>
-              <p className="font-lato-regular mb-8 text-gray-600">
+              <p className="font-lato-regular mb-8 text-center text-gray-600">
                 Ready to develop your critical thinking and problem-solving skills? Choose your
                 preferred registration type below to get started.
               </p>
               <div className="space-y-4">
                 {registrationTypes.map((type) => (
-                  <Button key={type} type="button" variant="outline" size="lg" className="h-auto w-full py-5" onClick={() => {
+                  <Button key={type} type="button" variant="outline" size="lg" className="h-auto w-full py-6" onClick={() => {
                     setRegType(type);
                     goToStep(2);
                   }}>
@@ -104,12 +105,28 @@ export default function RegistrationForm({
           }} />}
           {step === 4 && (
             <div className="mx-auto max-w-lg text-center">
-              <h2 className="font-avenir-black mb-4 text-3xl">Registration Complete!</h2>
-              <p className="mb-6 text-gray-700">We received your application and payment proof.</p>
-              <p className="rounded-lg border border-green-200 bg-green-50 p-6 text-green-800">
-                {inviteByDate ? "Participants will be added to the official WhatsApp group by 18 December 2026." : "Look out for updates about the official WhatsApp group."}
+              <div className="mb-6 text-6xl" aria-hidden="true">🎉</div>
+              <h2 className="font-avenir-black mb-4 text-3xl text-gray-900">Registration Complete!</h2>
+              <p className="font-lato-regular mb-8 text-lg text-gray-700">
+                Thank you for securing your spot in the bootcamp!
               </p>
-              <Link href="/events/bootcamp" className="mt-8 inline-block font-semibold text-green-700 underline">Back to Bootcamp</Link>
+              <div className="rounded-lg border border-green-200 bg-green-50 p-6">
+                <p className="font-lato-regular text-md text-green-800">
+                  {inviteByDate ? (
+                    <>
+                      Participants will be added to the official WhatsApp group by
+                      <br />
+                      <strong className="font-lato-bold text-lg">18 December 2026</strong>.
+                    </>
+                  ) : "Look out for updates about the official WhatsApp group."}
+                </p>
+              </div>
+              <p className="font-lato-regular text-md mt-8 text-gray-600">
+                Stay tuned &amp; thank you for joining!
+              </p>
+              <Button type="button" className="mt-8" onClick={() => router.push("/")}>
+                Back to Home
+              </Button>
             </div>
           )}
         </form>

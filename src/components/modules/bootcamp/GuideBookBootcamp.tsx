@@ -97,7 +97,7 @@ export const GuideBookBootcamp = ({ guidebookUrl }: { guidebookUrl: string | nul
             <div className="relative z-40 w-full rounded-lg bg-white px-6 py-10 text-center text-gray-900">
               {guidebookUrl ? (
                 <a href={guidebookUrl} target="_blank" rel="noopener noreferrer" className="font-lato-bold text-green-700 underline">
-                  Open the 2026–27 Consulting Bootcamp Guidebook
+                  Open the Consulting Bootcamp Guidebook
                 </a>
               ) : (
                 <p>The 2026–27 Consulting Bootcamp guidebook is coming soon.</p>

@@ -26,44 +26,93 @@ export default function PaymentStep({ count, fee, error, onBack }: {
   const { register, watch, formState: { errors, isSubmitting } } = useFormContext<RegistrationFormValues>();
   const commitment = count * commitmentFeePerPerson;
 
+  async function copyAccountNumber() {
+    try {
+      await navigator.clipboard.writeText(accountNumber);
+      toast.success("Account number copied.");
+    } catch {
+      toast.error("Couldn’t copy the account number. Please copy it manually.");
+    }
+  }
+
   return (
     <div className="mx-auto max-w-2xl">
-      <h2 className="font-avenir-black mb-6 text-center text-2xl">Finalize Your Registration</h2>
+      <h2 className="font-avenir-black mb-4 text-center text-2xl">
+        Finalize Your Registration &amp; Secure Your Spot
+      </h2>
       {fee === null ? (
-        <p role="status" className="mb-6 rounded-lg bg-amber-50 p-4 text-amber-900">
+        <p role="status" className="font-lato-regular mb-8 text-center text-gray-600">
           Pricing for this registration type hasn’t been confirmed. Check back before making a transfer.
         </p>
       ) : (
-        <fieldset disabled={isSubmitting}>
-          <legend className="sr-only">Payment and refund details</legend>
-          <div className="mb-6 rounded-lg bg-gray-50 p-4 text-sm leading-relaxed text-gray-700">
-            The {formatIDR(commitmentFeePerPerson)} commitment fee per person is refundable if you
-            attend all sessions and complete all required tasks. Missing sessions or tasks may reduce or
-            forfeit the refund under the bootcamp policy.
+        <>
+          <p className="font-lato-regular mb-8 text-center text-gray-600">
+            You are one step away! Please complete your payment to confirm your registration.
+          </p>
+
+          <div className="mb-8 rounded-lg bg-gray-50 p-6">
+            <h3 className="font-avenir-regular text-lg font-bold text-gray-900">
+              Commitment Fee: Your Key to an Active Learning Experience
+            </h3>
+            <p className="font-lato-regular mt-2 text-sm text-gray-600">
+              <strong className="font-lato-bold">What is the Rp 50,000 commitment fee for?</strong>
+              <br />
+              This refundable fee is designed to secure your active participation and ensure a dedicated
+              learning environment for all attendees. It shows your commitment to fully engaging with
+              the bootcamp.
+            </p>
+            <p className="font-lato-regular mt-2 text-sm text-gray-600">
+              <strong className="font-lato-bold">How can I get the full refund?</strong>
+              <br />
+              1. Attend all scheduled sessions.
+              <br />
+              2. Complete all required tasks and assignments.
+            </p>
+            <p className="font-lato-regular mt-2 text-sm text-gray-600">
+              <strong className="font-lato-bold">What happens if I miss a session or a task?</strong>
+              <br />
+              Missing sessions or failing to submit tasks will result in a partial or full forfeiture of
+              the commitment fee, according to the specific terms outlined in our policy.
+            </p>
           </div>
 
-          <div className="mb-8 rounded-lg border-2 border-green-300/50 p-5">
-            <h3 className="font-semibold">Total Payment</h3>
-            <p className="font-avenir-black my-2 text-3xl">{formatIDR(fee + commitment)}</p>
-            <p className="text-sm text-gray-600">{formatIDR(fee)} bootcamp fee + {formatIDR(commitment)} refundable commitment fee</p>
-            <h3 className="mt-4 border-t border-gray-200 pt-4 font-semibold">Transfer to This Account</h3>
-            <dl className="mt-3 space-y-2 text-sm">
-              <div><dt className="inline text-gray-600">Bank Name: </dt><dd className="inline font-semibold">Bank CIMB Niaga</dd></div>
-              <div className="flex flex-wrap items-center gap-2">
-                <dt className="text-gray-600">Account Number:</dt>
-                <dd className="text-lg font-bold text-green-700">{accountNumber}</dd>
-                <Button type="button" variant="outline" size="sm" onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(accountNumber);
-                    toast.success("Account number copied.");
-                  } catch {
-                    toast.error("Couldn’t copy the account number. Please copy it manually.");
-                  }
-                }}>Copy</Button>
+          <div className="mb-8 rounded-lg border-[2px] border-green-300/50 bg-white p-6">
+            <h3 className="font-avenir-regular text-lg font-bold text-gray-700">Total Payment</h3>
+            <p className="font-avenir-black mt-2 text-3xl text-black">{formatIDR(fee + commitment)}</p>
+            <p className="font-lato-regular mt-1 text-sm text-gray-600">
+              Bootcamp Fee: {formatIDR(fee)} + {formatIDR(commitment)} (Refundable) ={" "}
+              <strong className="font-lato-bold">{formatIDR(fee + commitment)}</strong>
+            </p>
+            <div className="my-3 h-[2px] w-[90%] bg-gray-700" />
+
+            <h3 className="font-avenir-regular mb-4 text-lg font-bold text-gray-700">
+              Transfer to This Account
+            </h3>
+            <div className="flex flex-row items-center justify-start gap-2">
+              <p className="font-lato-regular text-md text-gray-600">Bank Name: </p>
+              <p className="font-avenir-regular text-md font-bold text-gray-900">Bank CIMB Niaga</p>
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-gray-200">
+              <p className="font-lato-regular text-md text-gray-600">Account Number: </p>
+              <div className="flex flex-row items-center gap-2">
+                <p className="font-avenir-black text-2xl text-green-300">7092 4433 3300</p>
+                <button
+                  type="button"
+                  onClick={copyAccountNumber}
+                  className="rounded-md bg-green-100 px-3 py-1 text-xs font-medium text-green-600 transition-colors hover:bg-green-200 hover:text-white"
+                >
+                  Copy
+                </button>
               </div>
-              <div><dt className="inline text-gray-600">Account Holder: </dt><dd className="inline font-semibold">Ni Nyoman Tri Devi Suci Nirmala</dd></div>
-            </dl>
-            <p className="mt-4 text-sm text-gray-600">Transfer the exact total and upload your payment proof below.</p>
+            </div>
+            <div className="mt-2 flex flex-row items-center justify-start gap-2 border-t border-gray-200">
+              <p className="font-lato-regular text-md text-gray-600">Account Holder: </p>
+              <p className="font-lato-bold text-base text-gray-900">Ni Nyoman Tri Devi Suci Nirmala</p>
+            </div>
+            <p className="font-lato-regular mt-4 text-xs text-gray-500 italic">
+              <span className="text-red-300">*</span>Make sure to transfer the exact amount and upload
+              your payment proof below
+            </p>
           </div>
 
           <UploadFileField<RegistrationFormValues>
@@ -86,7 +135,7 @@ export default function PaymentStep({ count, fee, error, onBack }: {
             name="refundBank"
             register={register}
             error={errors.refundBank}
-            placeholder="e.g. BCA, Mandiri"
+            placeholder="ex: BCA, Mandiri"
             validationRules={{ validate: (value: unknown) => validateField(refundSchema.shape.refundBank, value) }}
           />
           <InputField<RegistrationFormValues>
@@ -94,14 +143,15 @@ export default function PaymentStep({ count, fee, error, onBack }: {
             name="refundNumber"
             register={register}
             error={errors.refundNumber}
+            placeholder="ex: 007262709150"
             validationRules={{ validate: (value: unknown) => validateField(refundSchema.shape.refundNumber, value) }}
           />
-        </fieldset>
+        </>
       )}
-      {error && <p role="alert" className="mt-5 rounded-lg bg-red-50 p-4 text-red-800">{error}</p>}
-      <div className="mt-8 flex justify-between gap-4">
+      {error && <p role="alert" className="font-lato-regular mt-4 text-sm text-red-600">{error}</p>}
+      <div className="mt-10 flex justify-between gap-2">
         <Button type="button" variant="outline" onClick={onBack} disabled={isSubmitting}>Back</Button>
-        {fee !== null && <Button type="submit" disabled={isSubmitting}>{isSubmitting ? "Submitting…" : "Submit Registration"}</Button>}
+        {fee !== null && <Button type="submit" disabled={isSubmitting}>{isSubmitting ? "Submitting..." : "Submit Registration"}</Button>}
       </div>
     </div>
   );

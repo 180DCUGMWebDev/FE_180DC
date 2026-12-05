@@ -44,10 +44,10 @@ export async function POST(request: Request) {
   }
 
   const { regType, participants, findUs, socialProof, refundBank, refundNumber } = result.data;
-  const { fees, instagramUrl, posterUrl } = getBootcampConfig();
+  const { fees } = getBootcampConfig();
   const fee = fees[regType];
   if (fee === null) return invalid("Pricing for this registration type hasn’t been confirmed yet.", 409);
-  if (instagramUrl && posterUrl && !socialProof) return invalid("Social media proof is required.");
+  if (!socialProof) return invalid("Social media proof is required.");
 
   const proof = form?.get("paymentProof");
   if (!proof || typeof proof === "string" || !proof.size) return invalid("Payment proof is required.");
@@ -77,7 +77,7 @@ export async function POST(request: Request) {
       registration_type: regType,
       participants,
       referral_source: findUs,
-      social_proof_url: instagramUrl && posterUrl ? socialProof : null,
+      social_proof_url: socialProof,
       expected_payment_idr: fee + commitmentFeePerPerson * participantCounts[regType],
       payment_proof_path: proofPath,
       refund_bank: refundBank,
