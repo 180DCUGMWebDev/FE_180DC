@@ -7,65 +7,14 @@ import Container from "@/components/layout/Container";
 import Button180 from "@/components/elements/Button180";
 import { BsCalendar2CheckFill } from "react-icons/bs";
 import { HiLocationMarker } from "react-icons/hi";
-import { AiFillClockCircle } from "react-icons/ai";
 import { useMobile } from "@/hooks/MobileProvider";
 import { useTablet } from "@/hooks/TabletProvider";
+import { bootcampBenefits, speakerSessions } from "@/data/timelineBootcamp";
 
 export function Speaker() {
   const isMobile = useMobile();
   const isTablet = useTablet();
   const speakers = ["TBA", "TBA", "TBA"];
-
-  const whatWillYouGet = [
-    {
-      line1: "Provided with essential skills and",
-      line2: "knowledge in consulting given by",
-      line3: "Experienced Consultants",
-    },
-    {
-      line1: "After-class materials",
-      line2: "implementation through workshop",
-      line3: "sessions",
-    },
-    { line1: "Networking with like-minded", line2: "individuals" },
-    {
-      line1: "Special mentoring session with",
-      line2: "180DC UGM team and Experts in",
-      line3: "Consulting field",
-    },
-    {
-      line1: "Opportunity to solve real business",
-      line2: "problem and chance to win prizes in",
-      line3: "final pitching",
-    },
-    { line1: "Receive E-certificate upon", line2: "completion." },
-  ];
-
-  const speakerSession = [
-    {
-      name: "#Session 1",
-      line1: '"Get to know the Playbook:',
-      line2: "Onboarding",
-      line3: '& Consulting 101"',
-    },
-    {
-      name: "#Session 2",
-      line1: '"The Art of The Problem:',
-      line2: 'Problem Analysis"',
-    },
-    {
-      name: "#Session 3",
-      line1: '"Data to Decision:"',
-      line2: "Business Research",
-      line3: 'Methodology"',
-    },
-    {
-      name: "#Session 4",
-      line1: '"Business Case Competition:"',
-      line2: "Case Walkthrough &",
-      line3: 'Deck-Making"',
-    },
-  ];
 
   return (
     <div className="relative z-10 min-h-fit w-screen bg-[#C4E2E4]">
@@ -148,7 +97,7 @@ export function Speaker() {
                       className="flex flex-col gap-y-5 rounded-[8.18px] py-[5%] text-[10.3px] shadow-[0px_5px_9px_rgba(0,0,0,0.25)] md:text-[27px] lg:rounded-[26px] lg:py-[10%] lg:text-[28px] xl:text-[30px]"
                     >
                       <p className="flex flex-row gap-x-2 px-5 lg:mx-7 lg:gap-x-10 lg:border-b lg:py-7">
-                        <BsCalendar2CheckFill /> 29 November 2025 - 3 January 2026
+                        <BsCalendar2CheckFill /> 4–31 January 2027
                       </p>
                       <p className="flex flex-row gap-x-2 px-5 lg:mx-7 lg:gap-x-10 lg:border-b lg:py-7">
                         <HiLocationMarker /> Online
@@ -208,24 +157,15 @@ export function Speaker() {
                         data-aos={isMobile || isTablet ? "fade-up" : "fade-left"}
                         className="grid w-full flex-1 grid-cols-1 gap-1 lg:grid-cols-2 lg:gap-7 lg:gap-x-8"
                       >
-                        {whatWillYouGet.map((item, index) => (
+                        {bootcampBenefits.map(({ title, description }) => (
                           <div
-                            key={index}
+                            key={title}
                             className="relative h-full rounded-[9.06px] bg-gradient-to-r from-[#77BA47] to-transparent p-[0.5px] shadow-[0px_1.74px_3.14px_rgba(0,0,0,0.25)] lg:rounded-[26px] lg:p-[1px] lg:shadow-[0px_5px_9px_rgba(0,0,0,0.25)]"
                           >
                             <div className="flex h-full flex-col items-center justify-center rounded-[8.7px] bg-white py-3 lg:rounded-[25px] lg:py-8">
-                              <div className="font-lato-semibold px-[8%] text-center text-[9.67px] text-black md:text-[15px] lg:px-0 lg:text-[12px] xl:text-[16px] 2xl:text-[22px]">
-                                {isMobile || isTablet ? (
-                                  <div>
-                                    {item.line1} {item.line2} {item.line3}
-                                  </div>
-                                ) : (
-                                  <>
-                                    <div>{item.line1}</div>
-                                    <div>{item.line2}</div>
-                                    {item.line3 ? <div>{item.line3}</div> : null}
-                                  </>
-                                )}
+                              <div className="px-[8%] text-center text-xs leading-snug text-black md:text-sm xl:text-base">
+                                <h3 className="font-lato-bold mb-1">{title}</h3>
+                                <p>{description}</p>
                               </div>
                             </div>
                           </div>
@@ -272,20 +212,18 @@ export function Speaker() {
                         data-aos={isMobile || isTablet ? "fade-up" : "fade-left"}
                         className="grid w-full flex-1 grid-cols-2 gap-x-3 gap-y-2 lg:gap-x-10"
                       >
-                        {speakerSession.map((item, index) => (
+                        {speakerSessions.map(({ name, theme }) => (
                           <div
-                            key={index}
+                            key={name}
                             className="relative h-full w-full rounded-[9px] bg-gradient-to-r from-[#77BA47] to-transparent p-[0.5px] shadow-[0px_1.77px_3.19px_0px_rgba(0,0,0,0.25)] lg:rounded-[26px] lg:p-[1px] lg:shadow-[0px_5px_9px_0px_rgba(0,0,0,0.25)]"
                           >
                             {/* Content */}
                             <div className="relative flex h-full flex-col gap-y-3 rounded-[9.3px] bg-white py-3 lg:gap-y-10 lg:rounded-[25px] lg:px-10 lg:py-12">
-                              <div className="font-lato-bold pl-[10%] text-[11.69px] text-[#A0D1D3] md:text-[30px] lg:pl-0 lg:text-[33px]">
-                                {item.name}
+                              <div className="font-lato-bold px-3 text-sm leading-snug text-teal-700 md:text-lg lg:px-0">
+                                {name}
                               </div>
-                              <h2 className="font-lato-bold -leading-[2%] flex flex-1 flex-col justify-center text-center text-[8.51px] text-black md:text-[20px] lg:text-[24.04px]">
-                                <div>{item.line1}</div>
-                                <div>{item.line2}</div>
-                                {item.line3 ? <div>{item.line3}</div> : null}
+                              <h2 className="font-lato-bold flex flex-1 flex-col justify-center px-3 text-center text-xs leading-snug text-black md:text-base lg:px-0 xl:text-xl">
+                                {theme}
                               </h2>
                             </div>
                           </div>

@@ -10,10 +10,7 @@ interface StepperProps {
 
 export default function Stepper({ activeStep, steps }: StepperProps) {
   return (
-    // === INI PERUBAHANNYA ===
-    // 'hidden' = Sembunyi di mobile (default)
-    // 'md:flex' = Tampilkan sebagai 'flex' di layar medium (desktop) ke atas
-    <div className="mx-auto mb-16 hidden w-full max-w-2xl md:flex">
+    <ol aria-label="Registration progress" className="mx-auto mb-8 flex w-full max-w-2xl md:mb-12">
       {steps.map((label, index) => {
         const stepNumber = index + 1;
         const isCompleted = stepNumber < activeStep;
@@ -21,33 +18,31 @@ export default function Stepper({ activeStep, steps }: StepperProps) {
         const isLastStep = index === steps.length - 1;
 
         return (
-          <div
+          <li
             key={label}
+            aria-current={isActive ? "step" : undefined}
             className={`flex items-center ${!isLastStep ? "flex-1" : "flex-initial"}`}
           >
-            {/* 1. NODE (Lingkaran + Label) */}
-            <div className="flex flex-col items-center px-2 text-center">
+            <div className="flex flex-col items-center px-1 text-center sm:px-2">
               <div
-                className={`flex h-10 w-10 items-center justify-center rounded-full text-lg font-bold ${isActive ? "scale-110 bg-green-300 text-white" : ""} ${isCompleted ? "bg-green-300 text-white" : ""} ${!isActive && !isCompleted ? "bg-gray-300 text-gray-600" : ""} `}
+                className={`flex h-8 w-8 items-center justify-center rounded-full font-bold sm:h-10 sm:w-10 ${isActive || isCompleted ? "bg-green-700 text-white" : "bg-gray-200 text-gray-700"}`}
               >
                 {isCompleted ? "✓" : stepNumber}
               </div>
 
-              {/* Label (tetap pakai md:block) */}
               <span
-                className={`mt-2 text-sm font-avenir-regular font-medium ${isActive || isCompleted ? "text-green-300" : "text-gray-400"} hidden md:block`}
+                className={`font-avenir-regular mt-2 text-xs font-medium sm:text-sm ${isActive || isCompleted ? "text-green-700" : "text-gray-600"}`}
               >
                 {label}
               </span>
             </div>
 
-            {/* 2. GARIS PENGHUBUNG */}
             {!isLastStep && (
-              <div className={`ml-2 h-1 flex-1 ${isCompleted ? "bg-green-300" : "bg-gray-300"} `} />
+              <div aria-hidden="true" className={`h-1 flex-1 ${isCompleted ? "bg-green-700" : "bg-gray-200"}`} />
             )}
-          </div>
+          </li>
         );
       })}
-    </div>
+    </ol>
   );
 }

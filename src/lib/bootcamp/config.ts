@@ -1,0 +1,32 @@
+import { webLink, type RegistrationType } from "./registration";
+
+export const registrationsTable = "bootcamp_registrations_2026";
+export const paymentProofBucket = "bootcamp-payment-proofs-2026";
+
+function configuredFee(value: string | undefined, fallback: number | null = null) {
+  if (!value?.trim()) return fallback;
+
+  const fee = Number(value);
+  return /^\d+$/.test(value) && Number.isSafeInteger(fee) && fee <= 1_000_000_000
+    ? fee
+    : null;
+}
+
+function configuredLink(value: string | undefined) {
+  const result = webLink.safeParse(value);
+  return result.success ? result.data : null;
+}
+
+export function getBootcampConfig() {
+  const fees: Record<RegistrationType, number | null> = {
+    individual: configuredFee(process.env.BOOTCAMP_INDIVIDUAL_FEE_IDR, 79_000),
+    duo: configuredFee(process.env.BOOTCAMP_DUO_FEE_IDR, 129_000),
+    team: configuredFee(process.env.BOOTCAMP_TEAM_FEE_IDR),
+  };
+  return {
+    fees,
+    guidebookUrl: configuredLink(process.env.BOOTCAMP_GUIDEBOOK_URL),
+    instagramUrl: configuredLink(process.env.BOOTCAMP_INSTAGRAM_URL),
+    posterUrl: configuredLink(process.env.BOOTCAMP_POSTER_URL),
+  };
+}

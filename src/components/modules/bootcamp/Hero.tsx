@@ -5,26 +5,9 @@ import Container from "@/components/layout/Container";
 import { useMobile } from "@/hooks/MobileProvider";
 import { useTablet } from "@/hooks/TabletProvider";
 import { Play } from "lucide-react";
+import { bootcampBenefits } from "@/data/timelineBootcamp";
 
 export function Hero() {
-  const itemsDesktop = [
-    { line1: "Gain consulting skills", line2: "from experienced experts." },
-    { line1: "Apply knowledge in", line2: "hands-on workshops" },
-    { line1: "Network with like-", line2: "minded peers" },
-    { line1: "Get special mentoring from the", line2: "180DC UGM team & experts." },
-    { line1: "Solve real business problems", line2: "and compete for prizes." },
-    { line1: "Receive an e-certificate", line2: "upon completion." },
-  ];
-
-  const itemsMobile = [
-    { line1: "Gain consulting", line2: "skills", line3: "from experienced", line4: "experts." },
-    { line1: "Apply knowledge in", line2: "hands-on", line3: "workshops." },
-    { line1: "Network with", line2: "like-minded", line3: "peers" },
-    { line1: "Get special mentoring", line2: "from the 180DC UGM", line3: "team & experts." },
-    { line1: "Solve real business", line2: "problems and", line3: "compete for prizes." },
-    { line1: "Receive an e-", line2: "certificate upon", line3: "completion." },
-  ];
-
   const isMobile = useMobile();
   const isTablet = useTablet();
 
@@ -121,7 +104,7 @@ export function Hero() {
                       color="white"
                       className="font-avenir-heavy w-[30%] rounded-[24.23px] py-[17px] md:text-[14px] lg:text-[clamp(16px,1.5vw,24.23px)]"
                       text="Guidebook"
-                      href="https://drive.google.com/drive/folders/1AW7jYbjcmmGORcJJZLi0MePEtwwi6NU8?usp=drive_link"
+                      href="#bootcamp-guidebook"
                     />
                   </div>
                 </div>
@@ -188,14 +171,13 @@ export function Hero() {
                   >
                     <div className="relative px-[4%] py-[4%] font-bold text-white">
                       <div className="z-10 hidden flex-row flex-wrap gap-x-4 gap-y-5 lg:flex lg:gap-y-3">
-                        {itemsDesktop.map((item, index) => (
+                        {bootcampBenefits.map(({ title }) => (
                           <div
-                            key={index}
+                            key={title}
                             className="w-fit rounded-r-[30px] rounded-bl-[30px] bg-white p-2 px-6"
                           >
                             <h2 className="font-lato-bold bg-gradient-to-r from-[#77BA47] to-[#58B9D1] bg-clip-text text-center text-transparent lg:text-[13px] xl:text-[18px] 2xl:text-[24px]">
-                              <div>{item.line1}</div>
-                              <div>{item.line2}</div>
+                              {title}
                             </h2>
                           </div>
                         ))}
@@ -224,16 +206,13 @@ export function Hero() {
                     className="relative z-30 w-[86%] py-[4%] font-bold text-white"
                   >
                     <div className="flex flex-row flex-wrap justify-center gap-x-1 gap-y-5 md:gap-y-2 lg:hidden">
-                      {itemsMobile.map((item, index) => (
+                        {bootcampBenefits.map(({ title }) => (
                         <div
-                          key={index}
+                            key={title}
                           className="m-1 flex w-fit items-center rounded-r-[12px] rounded-bl-[12px] bg-white p-2 px-3"
                         >
                           <h2 className="font-lato-bold bg-gradient-to-r from-[#77BA47] to-[#58B9D1] bg-clip-text text-center text-[13.73px] text-transparent sm:text-[16px] md:text-[20px]">
-                            <div>{item.line1}</div>
-                            <div>{item.line2}</div>
-                            <div>{item.line3}</div>
-                            {item.line4 ? <div>{item.line4}</div> : null}
+                              {title}
                           </h2>
                         </div>
                       ))}
@@ -253,7 +232,7 @@ export function Hero() {
                         <span>Enroll Me</span>
                       </>
                     }
-                    href="/bootcamp/registration"
+                    href="/events/bootcamp/registration"
                   />
                 </div>
               </div>
