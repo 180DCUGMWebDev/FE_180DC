@@ -204,16 +204,16 @@ export function Speaker() {
                       </p>
                       <div
                         data-aos={isMobile || isTablet ? "fade-up" : "fade-left"}
-                        className="grid w-full grid-cols-2 gap-x-3 gap-y-2 md:gap-y-4 lg:gap-x-8 lg:gap-y-6"
+                        className="grid w-full auto-rows-fr grid-cols-2 gap-x-3 gap-y-2 md:gap-y-4 lg:gap-x-8 lg:gap-y-6"
                       >
                         {speakerSessions.map(({ name, theme }) => (
                           <div
                             key={name}
-                            className={`relative h-full w-full rounded-[9px] bg-gradient-to-r from-[#77BA47] to-transparent p-[0.5px] shadow-[0px_1.77px_3.19px_0px_rgba(0,0,0,0.25)] lg:rounded-[26px] lg:p-[1px] lg:shadow-[0px_5px_9px_0px_rgba(0,0,0,0.25)] ${name === "Special Speaker Session" ? "col-span-2" : ""}`}
+                            className="relative h-full w-full rounded-[9px] bg-gradient-to-r from-[#77BA47] to-transparent p-[0.5px] shadow-[0px_1.77px_3.19px_0px_rgba(0,0,0,0.25)] lg:rounded-[26px] lg:p-[1px] lg:shadow-[0px_5px_9px_0px_rgba(0,0,0,0.25)]"
                           >
                             {/* Content */}
                             <div
-                              className={`flex h-full flex-col gap-3 rounded-[9.3px] bg-white px-3 py-3 sm:px-4 lg:rounded-[25px] xl:px-6 ${name === "Special Speaker Session" ? "lg:py-4 xl:grid xl:grid-cols-[2fr_3fr] xl:items-center xl:gap-5" : "lg:gap-4 lg:py-5 xl:py-6"}`}
+                              className="flex h-full flex-col gap-3 rounded-[9.3px] bg-white px-3 py-3 sm:px-4 lg:gap-4 lg:rounded-[25px] lg:py-5 xl:px-6 xl:py-6"
                             >
                               <div className="font-lato-bold text-xs leading-tight text-[#347377] md:text-[30px] lg:text-[33px]">
                                 {name.replace(/^Speaker Session #(\d+)$/, "#Session $1")}
