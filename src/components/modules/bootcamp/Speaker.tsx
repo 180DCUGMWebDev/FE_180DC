@@ -74,13 +74,14 @@ export function Speaker() {
                     data-aos={isMobile || isTablet ? "fade-up" : "fade-right"}
                     alt="Speaker silhouettes"
                     src="/img/bootcamp/vektorSiluet.webp"
+                    unoptimized
                     width={678}
                     height={319}
                     className="h-auto w-[90%]"
                   />
                   <div
                     data-aos="fade-up"
-                    className="font-lato-semibold relative grid w-full grid-cols-2 gap-2 rounded-[13.2px] bg-white p-3 pt-5 shadow-[0px_4px_6px_0px_rgba(0,0,0,0.25)] sm:gap-3 lg:grid-cols-1 lg:gap-4 lg:rounded-[38.79px] lg:p-4 lg:pt-7 lg:shadow-[12px_16px_4px_0px_rgba(0,0,0,0.4)]"
+                    className="font-lato-semibold relative grid w-full grid-cols-2 gap-2 rounded-[13.2px] bg-white p-3 pt-5 shadow-[0px_4px_6px_0px_rgba(0,0,0,0.25)] sm:gap-3 lg:grid-cols-1 lg:gap-5 lg:rounded-[38.79px] lg:px-4 lg:pt-9 lg:pb-7 lg:shadow-[12px_16px_4px_0px_rgba(0,0,0,0.4)]"
                   >
                     <div className="absolute inset-x-[4%] -top-5 z-10 grid grid-cols-3 gap-2 text-center text-xs sm:gap-4 lg:-top-7 lg:gap-6 lg:text-base">
                       {speakers.map((item, index) => (
@@ -94,23 +95,23 @@ export function Speaker() {
                     </div>
                     <div
                       data-aos="fade-right"
-                      className="flex min-w-0 flex-col justify-center rounded-[8.18px] px-2 py-3 text-xs leading-tight shadow-[0px_5px_9px_rgba(0,0,0,0.25)] sm:px-5 sm:text-base lg:rounded-[26px] lg:px-7 lg:py-5 lg:text-[clamp(1rem,2vw,1.875rem)]"
+                      className="flex min-w-0 flex-col justify-center rounded-[8.18px] px-2 py-3 text-xs leading-tight shadow-[0px_5px_9px_rgba(0,0,0,0.25)] sm:px-5 sm:text-base md:text-[27px] lg:gap-y-5 lg:rounded-[26px] lg:px-[7%] lg:py-[10%] lg:text-[28px] xl:text-[30px]"
                     >
-                      <p className="flex items-center gap-2 border-b border-black/20 py-2 sm:gap-4 lg:gap-6 lg:py-4">
+                      <p className="flex items-center gap-2 border-b border-black/20 py-2 sm:gap-4 lg:gap-6 lg:py-7">
                         <BsCalendar2CheckFill className="shrink-0" /> 4–31 January 2027
                       </p>
-                      <p className="flex items-center gap-2 py-2 sm:gap-4 lg:gap-6 lg:py-4">
+                      <p className="flex items-center gap-2 py-2 sm:gap-4 lg:gap-6 lg:border-b lg:border-black/20 lg:py-7">
                         <HiLocationMarker className="shrink-0" /> Online
                       </p>
                     </div>
                     <div
                       data-aos={isMobile || isTablet ? "fade-left" : "fade-right"}
-                      className="flex min-w-0 flex-col justify-center gap-3 rounded-[8.18px] px-2 py-3 text-xs leading-tight shadow-[0px_5px_9px_rgba(0,0,0,0.25)] sm:px-5 sm:text-base lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:rounded-[26px] lg:px-7 lg:py-6 lg:text-[clamp(1rem,2.1vw,2rem)]"
+                      className="flex min-w-0 flex-col justify-center gap-3 rounded-[8.18px] px-2 py-3 text-xs leading-tight shadow-[0px_5px_9px_rgba(0,0,0,0.25)] sm:px-5 sm:text-base md:text-[28px] lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:rounded-[26px] lg:px-[7%] lg:py-[10%] lg:text-[32.75px]"
                     >
                       <p>Register yourself through:</p>
                       <Button180
                         color="green"
-                        className="font-avenir-heavy w-full shrink-0 rounded-[8.54px] px-2 py-2 text-[10px] sm:text-sm lg:w-auto lg:rounded-[24.23px] lg:px-5 lg:py-3 lg:text-[clamp(0.875rem,1.35vw,1.5rem)]"
+                        className="font-avenir-heavy w-full shrink-0 rounded-[8.54px] px-2 py-[10px] text-[10px] sm:text-sm md:text-[25px] lg:w-auto lg:rounded-[24.23px] lg:px-5 lg:py-[17px] lg:text-[clamp(16px,1.5vw,24.23px)]"
                         text="Enroll Me"
                         href="/events/bootcamp/registration"
                       />
@@ -194,7 +195,7 @@ export function Speaker() {
                     className="absolute right-0 bottom-0 z-10 hidden w-[35%] translate-y-[48%] rotate-38 lg:block"
                   />
                   <div className="relative flex h-full w-full items-center justify-center rounded-[12px] bg-white lg:rounded-[36px]">
-                    <div className="flex w-[87%] flex-col items-start justify-center gap-y-3 py-[7%] lg:gap-y-6 lg:py-[5%]">
+                    <div className="flex w-[87%] flex-col items-start justify-center gap-y-3 py-[7%] lg:gap-y-8 lg:py-[6%]">
                       <p
                         className="font-lato-black text-outline-decoration text-[15.34px] text-[#A0D1D3] md:text-[38px] lg:text-[43.32px]"
                         data-aos={isMobile || isTablet ? "fade-up" : "fade-left"}
@@ -203,19 +204,21 @@ export function Speaker() {
                       </p>
                       <div
                         data-aos={isMobile || isTablet ? "fade-up" : "fade-left"}
-                        className="grid w-full grid-cols-2 gap-2 sm:gap-3 lg:gap-4 xl:gap-x-6"
+                        className="grid w-full grid-cols-2 gap-x-3 gap-y-2 md:gap-y-4 lg:gap-x-8 lg:gap-y-6"
                       >
                         {speakerSessions.map(({ name, theme }) => (
                           <div
                             key={name}
-                            className="relative h-full w-full rounded-[9px] bg-gradient-to-r from-[#77BA47] to-transparent p-[0.5px] shadow-[0px_1.77px_3.19px_0px_rgba(0,0,0,0.25)] lg:rounded-[26px] lg:p-[1px] lg:shadow-[0px_5px_9px_0px_rgba(0,0,0,0.25)]"
+                            className={`relative h-full w-full rounded-[9px] bg-gradient-to-r from-[#77BA47] to-transparent p-[0.5px] shadow-[0px_1.77px_3.19px_0px_rgba(0,0,0,0.25)] lg:rounded-[26px] lg:p-[1px] lg:shadow-[0px_5px_9px_0px_rgba(0,0,0,0.25)] ${name === "Special Speaker Session" ? "col-span-2" : ""}`}
                           >
                             {/* Content */}
-                            <div className="flex h-full flex-col gap-2 rounded-[9.3px] bg-white px-3 py-3 sm:px-4 lg:rounded-[25px] lg:py-4 xl:px-5">
-                              <div className="font-lato-bold text-xs leading-tight text-[#347377] md:text-sm xl:text-lg">
+                            <div
+                              className={`flex h-full flex-col gap-3 rounded-[9.3px] bg-white px-3 py-3 sm:px-4 lg:rounded-[25px] xl:px-6 ${name === "Special Speaker Session" ? "lg:py-4 xl:grid xl:grid-cols-[2fr_3fr] xl:items-center xl:gap-5" : "lg:gap-4 lg:py-5 xl:py-6"}`}
+                            >
+                              <div className="font-lato-bold text-xs leading-tight text-[#347377] md:text-[30px] lg:text-[33px]">
                                 {name.replace(/^Speaker Session #(\d+)$/, "#Session $1")}
                               </div>
-                              <h3 className="font-lato-bold my-auto text-center text-xs leading-tight text-black md:text-sm xl:text-base">
+                              <h3 className="font-lato-bold my-auto text-center text-xs leading-tight text-black md:text-xl lg:text-[24.04px]">
                                 {theme}
                               </h3>
                             </div>
